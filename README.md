@@ -21,17 +21,27 @@ each with its own numbering.
 - Data persists to a local JSON file (`data/checkins.json`) — survives restarts,
   no database to set up.
 
-## Running it
+## Running it on a Windows laptop (easiest)
+
+1. **Install Node.js once** — download the LTS version from <https://nodejs.org/>
+   and run the installer (just click Next through it).
+2. **Double-click `start.bat`.** The first time it installs what it needs (one
+   time only), then it starts the app and opens both screens in your browser.
+3. Leave that black window open while you're using the app. Close it (or press
+   `Ctrl+C`) when you're done for the day.
+
+That's it — no login, runs entirely on the laptop. The two screens open
+automatically:
+
+- Student check-in kiosk: <http://localhost:3000/>
+- Advisor dashboard: <http://localhost:3000/dashboard.html>
+
+## Running it from a terminal (Mac/Linux, or manual)
 
 ```bash
 npm install
 npm start
 ```
-
-Then open:
-
-- Student check-in kiosk: <http://localhost:3000/>
-- Advisor dashboard: <http://localhost:3000/dashboard.html>
 
 Set a different port with `PORT=8080 npm start`.
 

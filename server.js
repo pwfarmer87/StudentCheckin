@@ -25,6 +25,9 @@ app.get("/api/advisor-types", (_req, res) => {
 
 app.post("/api/checkin", (req, res) => {
   const { name, advisorType } = req.body || {};
+  if (!name || !String(name).trim()) {
+    return res.status(400).json({ error: "Please enter the student's name." });
+  }
   if (!ADVISOR_TYPES.includes(advisorType)) {
     return res.status(400).json({ error: "Please choose an advisor type." });
   }

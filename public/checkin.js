@@ -6,6 +6,13 @@ const ticketCard = document.getElementById("ticket-card");
 
 let selectedType = null;
 
+function refreshSubmit() {
+  const hasName = nameInput.value.trim().length > 0;
+  submitBtn.disabled = !(hasName && selectedType);
+}
+
+nameInput.addEventListener("input", refreshSubmit);
+
 choices.addEventListener("click", (e) => {
   const choice = e.target.closest(".type-choice");
   if (!choice) return;
@@ -14,11 +21,11 @@ choices.addEventListener("click", (e) => {
     el.classList.remove("sel-General", "sel-Education");
   }
   choice.classList.add(`sel-${selectedType}`);
-  submitBtn.disabled = false;
+  refreshSubmit();
 });
 
 submitBtn.addEventListener("click", async () => {
-  if (!selectedType) return;
+  if (!selectedType || !nameInput.value.trim()) return;
   submitBtn.disabled = true;
   try {
     const res = await fetch("/api/checkin", {
@@ -58,7 +65,7 @@ function showTicket(entry) {
 document.getElementById("again").addEventListener("click", () => {
   nameInput.value = "";
   selectedType = null;
-  submitBtn.disabled = true;
+  refreshSubmit();
   for (const el of choices.querySelectorAll(".type-choice")) {
     el.classList.remove("sel-General", "sel-Education");
   }
