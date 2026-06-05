@@ -1,0 +1,17 @@
+{
+  "name": "student-checkin",
+  "version": "1.0.0",
+  "description": "Student check-in and advising queue for General and Education advisors",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}
