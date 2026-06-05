@@ -1,17 +1,16 @@
 // Simple JSON-file backed data store for the check-in queue.
-// No native dependencies — easy to run anywhere Node runs.
-import { readFileSync, writeFileSync, existsSync, mkdirSync } from "node:fs";
-import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
+// No native dependencies, plain CommonJS so it runs on old and new Node alike.
+const { readFileSync, writeFileSync, existsSync, mkdirSync } = require("fs");
+const { join } = require("path");
 
-const __dirname = dirname(fileURLToPath(import.meta.url));
 const DATA_DIR = join(__dirname, "data");
 const DATA_FILE = join(DATA_DIR, "checkins.json");
 
-export const ADVISOR_TYPES = ["General", "Education"];
+const ADVISOR_TYPES = ["General", "Education"];
 
-function todayKey(date = new Date()) {
+function todayKey(date) {
   // Local-time YYYY-MM-DD so numbers reset at local midnight.
+  date = date || new Date();
   const y = date.getFullYear();
   const m = String(date.getMonth() + 1).padStart(2, "0");
   const d = String(date.getDate()).padStart(2, "0");
@@ -22,7 +21,7 @@ function load() {
   if (!existsSync(DATA_FILE)) return { entries: [] };
   try {
     return JSON.parse(readFileSync(DATA_FILE, "utf8"));
-  } catch {
+  } catch (e) {
     return { entries: [] };
   }
 }
@@ -44,7 +43,7 @@ function nextTicket(day, advisorType) {
   return todays.reduce((max, e) => Math.max(max, e.ticket), 0) + 1;
 }
 
-export function addCheckin({ name, advisorType }) {
+function addCheckin({ name, advisorType }) {
   if (!ADVISOR_TYPES.includes(advisorType)) {
     throw new Error("Invalid advisor type");
   }
@@ -64,14 +63,14 @@ export function addCheckin({ name, advisorType }) {
   return entry;
 }
 
-export function getToday() {
+function getToday() {
   const day = todayKey();
   return state.entries
     .filter((e) => e.day === day)
     .sort((a, b) => a.checkedInAt.localeCompare(b.checkedInAt));
 }
 
-export function setStatus(id, status) {
+function setStatus(id, status) {
   const entry = state.entries.find((e) => e.id === Number(id));
   if (!entry) return null;
   entry.status = status === "seen" ? "seen" : "waiting";
@@ -80,7 +79,7 @@ export function setStatus(id, status) {
   return entry;
 }
 
-export function removeEntry(id) {
+function removeEntry(id) {
   const idx = state.entries.findIndex((e) => e.id === Number(id));
   if (idx === -1) return false;
   state.entries.splice(idx, 1);
@@ -88,7 +87,7 @@ export function removeEntry(id) {
   return true;
 }
 
-export function stats() {
+function stats() {
   const todays = getToday();
   const byType = {};
   for (const type of ADVISOR_TYPES) {
@@ -101,3 +100,12 @@ export function stats() {
   }
   return byType;
 }
+
+module.exports = {
+  ADVISOR_TYPES,
+  addCheckin,
+  getToday,
+  setStatus,
+  removeEntry,
+  stats,
+};
