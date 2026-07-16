@@ -34,12 +34,11 @@ function save(state) {
 let state = load();
 let nextId = state.entries.reduce((max, e) => Math.max(max, e.id), 0) + 1;
 
-// Ticket numbers restart at 1 each day, tracked per advisor type so a
-// General student and an Education student can both be "#1" for the day.
-function nextTicket(day, advisorType) {
-  const todays = state.entries.filter(
-    (e) => e.day === day && e.advisorType === advisorType
-  );
+// Ticket numbers restart at 1 each day and are shared across both advisor
+// types, so there's a single running sequence to match one set of physical
+// numbers (e.g. #1 General, #2 Education, #3 General ...).
+function nextTicket(day) {
+  const todays = state.entries.filter((e) => e.day === day);
   return todays.reduce((max, e) => Math.max(max, e.ticket), 0) + 1;
 }
 
@@ -50,7 +49,7 @@ function addCheckin({ name, advisorType }) {
   const day = todayKey();
   const entry = {
     id: nextId++,
-    ticket: nextTicket(day, advisorType),
+    ticket: nextTicket(day),
     name: (name || "").trim(),
     advisorType,
     day,

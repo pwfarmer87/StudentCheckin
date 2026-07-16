@@ -16,8 +16,9 @@ each with its own numbering.
   - **↩ Undo** if you mark someone by mistake; **✕** removes a bad entry.
   - Filter by **All / General / Education**, or **hide seen** to focus on who's
     still waiting.
-- **Numbers reset daily** and are tracked per advisor type, so the first General
-  student and the first Education student are both `#1`.
+- **One shared number sequence** for the day across both advisor types, so you
+  can use a single set of physical numbers (e.g. `#1` General, `#2` Education,
+  `#3` General ...). Numbers reset daily.
 - Data persists to a local JSON file (`data/checkins.json`) — survives restarts,
   no database to set up.
 
